@@ -1,38 +1,60 @@
-# ApplyTrack
+ ## ApplyTrack – Job Application Tracker
 
-ApplyTrack is a full-stack MERN job application and interview management platform. It helps job seekers organize applications, monitor their progress, and keep interview details in one place.
+ApplyTrack is a MERN stack web application that helps job seekers organize and track their job applications and interview progress in one place.
+
+Users can create accounts, manage job applications, record interview details, monitor application statuses, and view a dashboard summarizing their job search activity.
 
 ## Features
 
-- User registration and login with bcrypt password hashing and JWT authentication.
-- HTTP-only authentication cookie and protected application routes.
-- Personal job application management: create, read, update and delete.
-- Track company, role, location, job type, work mode, salary, job URL, status, applied date, follow-up date and notes.
-- Add and remove interview rounds with date, mode, notes and outcome.
-- Search applications by company or role and filter by status.
-- Dashboard metrics, application pipeline, recent applications and upcoming interviews.
-- Server-side validation with Zod and Mongoose.
-- Centralized API error handling, security headers, CORS and API rate limiting.
-- Responsive React interface.
+- User Authentication: Register and log in securely using password hashing and JWT-based authentication.
+- Dashboard: View application statistics, status summaries, recent applications, and upcoming interviews.
+- Application Management: Add, view, update, and delete job applications.
+- Application Status Tracking: Track application progress through different stages.
+- Interview Management: Add and manage interview details associated with job applications.
+- Search and Filtering: Find applications using available search and status filters.
+- Data Persistence: Store user and application information in MongoDB.
+- Responsive Interface: Access the application through desktop and smaller-screen layouts.
 
-## Technology
+## Technology Stack
 
-**Frontend:** React, Vite, React Router, Axios, Lucide React, CSS  
-**Backend:** Node.js, Express, Mongoose, MongoDB  
-**Authentication/security:** JWT, bcryptjs, HTTP-only cookies, Helmet, CORS, express-rate-limit  
-**Validation/testing:** Zod, Mongoose validation, Node test runner, Supertest
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, JavaScript |
+| Styling | CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcrypt |
+| Validation | Zod |
+| API Communication | Axios |
+| Testing | Node.js Test Runner, Supertest |
+| Development Tools | VS Code, Code0 |
 
-## Architecture
+## Project Architecture
+
+ApplyTrack follows a client-server architecture.
+
+1. The React frontend provides the user interface.
+2. Axios sends HTTP requests to the Express backend.
+3. Express routes direct requests to the appropriate controllers.
+4. Authentication middleware verifies protected requests.
+5. Controllers validate input and execute application logic.
+6. Mongoose interacts with MongoDB to store and retrieve data.
+7. Responses are returned to the frontend and displayed to the user.
+
+### Project Structure
 
 ```text
 ApplyTrack/
+│
 ├── client/
-│   └── src/
-│       ├── components/
-│       ├── context/
-│       ├── pages/
-│       ├── api.js
-│       └── App.jsx
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── api.js
+│   │   └── App.jsx
+│   └── package.json
+│
 ├── server/
 │   ├── src/
 │   │   ├── config/
@@ -43,58 +65,52 @@ ApplyTrack/
 │   │   ├── utils/
 │   │   ├── app.js
 │   │   └── server.js
-│   └── tests/
-└── README.md
+│   │
+│   ├── tests/
+│   │   └── health.test.js
+│   ├── .env.example
+│   └── package.json
+│
+├── CODE0_ACTIVITY_LOG.md
+├── README.md
+└── .gitignore
 ```
 
-The React client communicates with the Express REST API using Axios. Authentication is maintained in an HTTP-only cookie. Protected backend routes verify the JWT and scope application queries to the authenticated user's ID. Mongoose persists users and applications in MongoDB.
+## Installation and Setup
 
-## Prerequisites
+### Prerequisites
 
-- Node.js 20 or newer
-- npm
-- MongoDB Atlas account or local MongoDB instance
+- Node.js and npm
+- MongoDB connection (MongoDB Atlas or a local MongoDB instance)
 - Git
 
-## Setup
-
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_PUBLIC_REPOSITORY_URL
+git clone https://github.com/yasaswini251125/ApplyTrack.git
 cd ApplyTrack
 ```
 
-### 2. Configure the backend
+### 2. Backend Setup
 
 ```bash
 cd server
 npm install
 ```
 
-Copy `.env.example` to `.env` and configure:
+Create a `.env` file inside the `server` directory using `.env.example` as a reference.
 
-```env
-PORT=5000
-NODE_ENV=development
-CLIENT_URL=http://localhost:5173
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_long_random_secret
-```
+Configure the environment variables with your own values. Do not commit your `.env` file or expose database credentials and JWT secrets.
 
-Use a strong, unique JWT secret. Never commit `.env`.
-
-### 3. Start the backend
+### 3. Start the Backend
 
 ```bash
 npm run dev
 ```
 
-The API starts at `http://localhost:5000`. Check `http://localhost:5000/api/health`.
+### 4. Frontend Setup
 
-### 4. Start the frontend
-
-Open a second terminal:
+Open another terminal:
 
 ```bash
 cd client
@@ -102,73 +118,122 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Open the local URL displayed by Vite in your browser.
 
-## API overview
+## API Overview
 
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| POST | `/api/auth/register` | Register user | No |
-| POST | `/api/auth/login` | Log in | No |
-| POST | `/api/auth/logout` | Log out | No |
-| GET | `/api/auth/me` | Current user | Yes |
-| GET | `/api/applications` | List/search/filter applications | Yes |
-| POST | `/api/applications` | Create application | Yes |
-| GET | `/api/applications/:id` | Get application | Yes |
-| PUT | `/api/applications/:id` | Update application | Yes |
-| DELETE | `/api/applications/:id` | Delete application | Yes |
-| POST | `/api/applications/:id/interviews` | Add interview | Yes |
-| DELETE | `/api/applications/:id/interviews/:interviewId` | Delete interview | Yes |
-| GET | `/api/dashboard/summary` | Dashboard summary | Yes |
+The backend provides REST API endpoints for authentication, applications, interviews, and dashboard information.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Authenticate a user |
+| POST | `/api/auth/logout` | Log out a user |
+| GET | `/api/auth/me` | Retrieve the authenticated user |
+| GET | `/api/applications` | Retrieve applications |
+| POST | `/api/applications` | Create an application |
+| GET | `/api/applications/:id` | Retrieve a specific application |
+| PUT | `/api/applications/:id` | Update an application |
+| DELETE | `/api/applications/:id` | Delete an application |
+| POST | Application interview endpoint | Add an interview |
+| DELETE | Application interview endpoint | Delete an interview |
+| GET | `/api/dashboard/summary` | Retrieve dashboard statistics |
+
+**Note:** Interview endpoint paths and request formats should be checked against the actual route definitions in the repository before relying on them.
+
+## Validation and Error Handling
+
+- Backend request validation is implemented using Zod.
+- Passwords are hashed using bcrypt.
+- Protected routes use authentication middleware.
+- Application operations check user ownership.
+- API errors are handled through backend error-handling logic.
+- Invalid requests are rejected instead of being processed as valid input.
 
 ## Testing
 
-Backend health endpoint test:
+### Automated Testing
+
+The project currently includes a backend health endpoint test using Node.js's built-in test runner and Supertest.
+
+Run the test suite:
 
 ```bash
 cd server
 npm test
 ```
 
-The test suite includes a health endpoint smoke test. Manually verify the complete user journey using the checklist below before submitting:
+The existing automated test checks whether the health endpoint responds successfully with the expected response.
 
-1. Register a new account with valid details.
-2. Confirm duplicate email registration is rejected.
-3. Log in and refresh the browser; the session should remain active.
-4. Add an application and verify it appears in the list and dashboard.
-5. Edit an application and verify the updated fields.
-6. Search by company and filter by status.
-7. Add an interview and confirm it appears in the interview view.
-8. Delete an interview and confirm it is removed.
-9. Delete an application and confirm it disappears.
-10. Log out and confirm protected pages redirect to login.
-11. Register a second user and verify the first user's applications are not visible.
+**Current automated test coverage is limited.** Authentication, application CRUD, interview management, dashboard calculations, and cross-user authorization do not yet have dedicated automated integration tests.
 
-## Known limitations / future improvements
+### Manual Testing
 
-- Email verification, password reset and OAuth are not implemented.
-- Interview outcome is stored, but a dedicated edit-interview workflow is not yet provided.
-- Dashboard analytics are intentionally focused on core application counts.
-- Automated tests currently cover the API health endpoint; full integration tests for authentication and application workflows should be added before production use.
-- Production deployment requires HTTPS, production cookie configuration, a restricted CORS origin, secure environment variables and deployment-specific frontend/API URLs.
-- For cross-site production deployments, configure secure cookies and an appropriate CSRF protection strategy.
+The following workflows were manually checked during development:
 
-## AI development experience — Code0
+- User registration and login.
+- Invalid login credentials.
+- Access to protected routes.
+- Application creation.
+- Application persistence after refreshing the page.
+- Updating application information.
+- Adding and managing interview details.
+- Deleting applications and interviews.
+- Dashboard count and status updates.
+- Logout and redirection.
+- Responsive layout behavior.
 
-**Important:** Complete this section with your actual Code0 usage. Do not claim activities that you did not perform. Keep the prompts, suggestions, independent checks and outcomes as evidence.
+Cross-user data isolation should also be tested using two separate accounts before submission.
 
-| Development activity | What I asked Code0 | What I independently verified | Outcome |
+## AI Development Experience – Code0
+
+I used the Code0 VS Code extension by Frigga Labs to analyze the application architecture, review security implementation, understand CRUD operations, and identify gaps in automated testing.
+
+The following activities were performed:
+
+| Activity | How Code0 Helped | Independent Verification | Outcome |
 |---|---|---|---|
-| Architecture review | [Add actual prompt/task] | [Record your review] | [Record actual outcome] |
-| React component development | [Add actual prompt/task] | [Test rendering and interactions] | [Record actual outcome] |
-| Express API development | [Add actual prompt/task] | [Test API status codes and responses] | [Record actual outcome] |
-| MongoDB integration | [Add actual prompt/task] | [Verify saved and retrieved records] | [Record actual outcome] |
-| Debugging/refactoring | [Add actual prompt/task] | [Reproduce issue and verify fix] | [Record actual outcome] |
+| Project Architecture Analysis | Analyzed the React frontend, Express backend, routes, controllers, models, and request flow. | Reviewed the project structure and manually checked application workflows. | Improved understanding of the full-stack architecture. |
+| Authentication and Security Review | Examined JWT authentication, bcrypt password hashing, HTTP-only cookies, middleware, and security configurations. | Tested registration, login, invalid credentials, logout, and protected-route behavior. | Identified existing security measures and potential improvements. |
+| CRUD and Data Isolation Review | Traced application creation, retrieval, updating, deletion, interview operations, and user ownership checks. | Created, updated, and deleted applications, managed interviews, and checked persistence after refreshing. | Improved understanding of CRUD operations and user-specific data handling. |
+| Automated Testing Review | Analyzed existing test files, testing dependencies, and missing test coverage. | Reviewed the existing health endpoint test and compared recommendations with the current test setup. | Identified testing gaps and areas requiring additional integration tests. |
 
-## Screenshots / demonstration
+**Important:** Code0 was used for analysis and development guidance in these activities. Its recommendations were reviewed independently. The analysis activities did not automatically implement the suggested changes.
 
-Add genuine screenshots of your running application to a `screenshots/` folder and embed them here. Add a short screen-recording link after recording a working demonstration.
+## Known Limitations and Future Improvements
+
+- Automated test coverage currently focuses on the health endpoint.
+- Email verification and password reset functionality are not implemented.
+- OAuth or social login is not implemented.
+- A dedicated interview editing workflow could be added.
+- Application pagination could improve handling of larger datasets.
+- More comprehensive integration and authorization tests are needed.
+- Production deployment would require appropriate HTTPS, secure cookie, CORS, and other security configurations.
+
+## Screenshots and Demonstration
+
+Add actual screenshots of the running application here.
+
+Suggested screenshots:
+
+- Login and registration pages.
+- Dashboard.
+- Applications list.
+- Application creation or editing.
+- Interview management.
+
+Save the screenshots inside a `screenshots/` directory and reference the real filenames here.
+
+Example:
+
+```markdown
+![Dashboard](screenshots/dashboard.png)
+```
+
+## Repository
+
+GitHub: https://github.com/yasaswini251125/ApplyTrack
 
 ## License
 
-This project is available for assessment and educational use.
+This project was developed as part of a software development assessment.
