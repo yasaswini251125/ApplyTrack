@@ -106,7 +106,31 @@ Outcome:
 Identified existing security mechanisms and potential areas for improvement. Findings were reviewed critically to distinguish actual vulnerabilities from design trade-offs.
 Code Changes: None. Security review only.
 
- Error handling and unauthorized access prevention.
+
+ Activity 3: Job Application CRUD and Data Isolation Review
+
+Date: 16 December 2026
+
+Objective: Examine the complete job application CRUD functionality, interview management, input validation and user ownership enforcement.
+
+Tool Used: CodeZero AI IDE
+
+Activity Performed:
+Used CodeZero to trace frontend API requests through Express routes and controllers to MongoDB operations.
+
+Areas Reviewed:
+
+Create, retrieve, update and delete job applications.
+
+Application search and status filtering.
+
+Adding and deleting interview records.
+
+User ownership checks in database queries.
+
+Zod and Mongoose validation.
+
+Error handling and unauthorized access prevention.
 
 Key Findings:
 
@@ -136,6 +160,7 @@ Outcome:
 Confirmed that the current CRUD implementation follows user-scoped database access and provides multiple layers of input validation. Identified scalability and usability improvements.
 
 Code Changes: None. Review only.
+
 
 Activity 4: Automated Testing Review
 
